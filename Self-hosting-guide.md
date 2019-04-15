@@ -41,7 +41,10 @@ CREATE DATABASE ultimategdbot;
 
 ## Edit the configuration files
 
-Configuration files are located in the `config/` subfolder. The first thing to do is to copy and rename all files ending with `.properties.example` to just `.properties`. Now you should have 3 configuration files:
+Configuration files are located in the `config/` subfolder. By default, this folder is empty, because of course configuration file shouldn't be tracked by Git as they may contain sensitive information, such as thebot token or the database credentials. However you can find templates for these configuration files in the `config-example/` subfolder.
+So the first thing to do is to copy all contents from `config-example/` to `config/`.
+
+There are 3 important configuration files:
 - `bot.properties`: configures the bot itself (token, emoji guilds, debug log channel IDs, etc)
 - `hibernate.properties`: configures the database
 - `plugins.properties`: configures the plugins
@@ -56,12 +59,11 @@ Optionally, you can disable the printing of SQL queries made by the bot in logs 
 Finally, open `plugins.properties`. The file is empty by default, which is normal because the bot comes with no plugins by default. Each plugin should provide in their documentation which fields can be added to this file in order to configure them. Since a such documentation is not yet available for the Geometry Dash plugin, just follow the instructions below:
 1. Add a field named `gdplugin.username` and input the username of your bot account in Geometry Dash
 2. Add a field named `gdplugin.password` and input the password of your bot account in Geometry Dash
-3. Add a field named `gdplugin.broadcast_message_interval_millis` and set the value to 200.
-4. If you are hosting UltimateGDBot for a GDPS, add a field named `gdplugin.host` and input the host URL of your GDPS, **without the protocol (http://) and without a trailing slash.**
+3. If you are hosting UltimateGDBot for a GDPS, add a field named `gdplugin.host` and input the host URL of your GDPS, **without the protocol (http://) and without a trailing slash.**
 
 ## Create the contents of the `about` command
 
-UltimateGDBot's `about` command displays info on the bot itself, such as its version, its description, the number of servers it's in, etc. You are able to customize the contents of the command by creating a file called `about.txt` in `config/`. Note that this is NOT optional, you need to create one with some content or else the bot won't start. Also, the content of the file must not exceed 2000 characters or the command will fail due to Discord's character limit. 
+UltimateGDBot's `about` command displays info on the bot itself, such as its version, its description, the number of servers it's in, etc. You are able to customize the contents of the command by editing file called `about.txt` in `config/`. Please note that the content of the file must not exceed 2000 characters, otherwise the about command will fail due to Discord's character limit. 
 In order to display dynamic content in the command, you can use some variables anywhere in the file. Those variables will be substituted with the corresponding value at runtime:
 - `{{ bot_name }}` The name of the bot, as you named it in the Applications page of the Discord Developer portal
 - `{{ project_version }}` The version number you provided in `bot.properties`
@@ -69,7 +71,7 @@ In order to display dynamic content in the command, you can use some variables a
 - `{{ server_count }}` The number of servers the bot is in 
 - `{{ user_count }}` The number of users that the bot knows across all servers
 - `{{ bot_auth_link }}` The link to add the bot to servers, as specified in `bot.properties`
-- `{{ support_server_invite_link }} The discord.gg link to the support server, as specified in `bot.properties`. 
+- `{{ support_server_invite_link }}` The discord.gg link to the support server, as specified in `bot.properties`. 
 
 # Run the bot! 
 
@@ -78,7 +80,7 @@ You are now ready to launch the bot! Here is the command line to proceed:
 ```bash
 java -cp ultimategdbot.jar:config:plugins/* com.github.alex1304.ultimategdbot.core.Main
 ```
-**Note: the above command works on Linux and MacOS. If you are on Windows, you need to replace `:` with `;` in the classpath declaration.** The command for Windows should be:
+**Note: the above command works on Linux and MacOS. If you are on Windows, you need to replace `:` with `;` in the classpath declaration.** The command for Windows would be:
 ```bash
 java -cp ultimategdbot.jar;config;plugins/* com.github.alex1304.ultimategdbot.core.Main
 ```

@@ -18,7 +18,8 @@ Also, you will need a MySQL server. You shouldn't need tools like phpmyadmin bec
 
 Go to the [Releases page](https://github.com/Alex1304/ultimategdbot/releases) of this repository and download the `ultimategdbot.zip` file attached to the latest patch notes. Unzip the contents in the directory of your choice. The archive contains the following:
 - The JAR `ultimategdbot.jar` that contains the compiled code of the bot.
-- A `config/` directory that contains the bot configuration files
+- A `config/` directory, empty, where we will put the bot configuration files
+- A `config-example/` directory that contains templates for configuration files
 - A `plugins/` directory that is empty by default, but here you can put extensions to add more features to the bot.
 
 In fact, `ultimategdbot.jar` does not include any Geometry Dash command. It only contains the implementation of some basic commands such as `help` or `ping`. In order to add Geometry Dash features, you need to download the plugin at the Releases page of the [UltimateGDBot GD Plugin repository](https://github.com/Alex1304/ultimategdbot-gd-plugin/releases). 
@@ -41,8 +42,8 @@ CREATE DATABASE ultimategdbot;
 
 ## Edit the configuration files
 
-Configuration files are located in the `config/` subfolder. By default, this folder is empty, because of course configuration file shouldn't be tracked by Git as they may contain sensitive information, such as thebot token or the database credentials. However you can find templates for these configuration files in the `config-example/` subfolder.
-So the first thing to do is to copy all contents from `config-example/` to `config/`.
+Configuration files are located in the `config/` subfolder. By default, this folder is empty, because configuration files aren't be tracked by Git due to them containing sensitive information, such as the bot token or the database credentials. However you can find templates for these configuration files in the `config-example/` subfolder.
+So the first thing you need to do is to copy all contents from `config-example/` to `config/`.
 
 There are 3 important configuration files:
 - `bot.properties`: configures the bot itself (token, emoji guilds, debug log channel IDs, etc)

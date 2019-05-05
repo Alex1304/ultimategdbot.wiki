@@ -53,12 +53,11 @@ There are 3 important configuration files:
 First, open `bot.properties` with a text editor, and fill in all fields by following instructions given in the file comments. When it asks you to copy IDs, make sure you have Developer mode enabled in Discord to be able to copy them.
 
 Then, open `hibernate.properties`. This is where you will give the database credentials to allow the bot to connect to it.
-In `hibernate.hikari.dataSource.url`, you can specifying the host, the port and the database name. The syntax is the following: `jdbc:mysql://<hostname>[:<port>] /<database_name>` For example, if your host is `localhost`, the port is the default one and you database is named `ultimategdbot`, the url would be `jdbc:mysql://localhost/ultimategdbot`.
-Your username and password need to be specified in respectively `hibernate.hikari.dataSource.user` and `hibernate.hikari.dataSource.password` fields.
-Optionally, you can disable the printing of SQL queries made by the bot in logs by switching `hibernate.show_sql` to `false`. This might be useful for debugging and performance monitoring purposes, but it might not interest you.
+In `hibernate.hikari.dataSource.url`, you can specifying the host, the port and the database name. The syntax is the following: `jdbc:mysql://<hostname>[:<port>] /<database_name>?serverTimezone=ECT` For example, if your host is `localhost`, the port is the default one and you database is named `ultimategdbot`, the url would be `jdbc:mysql://localhost/ultimategdbot?serverTimezone=ECT`.
+Your database username and password need to be specified in respectively `hibernate.hikari.dataSource.user` and `hibernate.hikari.dataSource.password` fields.
 
 Finally, open `plugins.properties`. The file is empty by default, which is normal because the bot comes with no plugins by default. Each plugin should provide in their documentation which fields can be added to this file in order to configure them. Since a such documentation is not yet available for the Geometry Dash plugin, just follow the instructions below:
-1. Add a field named `gdplugin.username` and input the username of your bot account in Geometry Dash
+1. Add a field named `gdplugin.username` and input the username of your bot account in Geometry Dash. This is the Geometry Dash account that people will need to send a private message to in order to link their account. 
 2. Add a field named `gdplugin.password` and input the password of your bot account in Geometry Dash
 3. If you are hosting UltimateGDBot for a GDPS, add a field named `gdplugin.host` and input the host URL of your GDPS, **without the protocol (http://) and without a trailing slash.**
 
@@ -67,12 +66,10 @@ Finally, open `plugins.properties`. The file is empty by default, which is norma
 UltimateGDBot's `about` command displays info on the bot itself, such as its version, its description, the number of servers it's in, etc. You are able to customize the contents of the command by editing file called `about.txt` in `config/`. Please note that the content of the file must not exceed 2000 characters, otherwise the about command will fail due to Discord's character limit. 
 In order to display dynamic content in the command, you can use some variables anywhere in the file. Those variables will be substituted with the corresponding value at runtime:
 - `{{ bot_name }}` The name of the bot, as you named it in the Applications page of the Discord Developer portal
-- `{{ project_version }}` The version number you provided in `bot.properties`
+- `{{ version_info }}` The version numbers for UltimateGDBot and for each of the plugins installed
 - `{{ bot_owner }}` The Discord tag of the application owner
 - `{{ server_count }}` The number of servers the bot is in 
 - `{{ user_count }}` The number of users that the bot knows across all servers
-- `{{ bot_auth_link }}` The link to add the bot to servers, as specified in `bot.properties`
-- `{{ support_server_invite_link }}` The discord.gg link to the support server, as specified in `bot.properties`. 
 
 # Run the bot! 
 

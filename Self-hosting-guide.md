@@ -48,18 +48,18 @@ So the first thing you need to do is to copy all contents from `config-example/`
 There are 3 important configuration files:
 - `bot.properties`: configures the bot itself (token, emoji guilds, debug log channel IDs, etc)
 - `hibernate.properties`: configures the database
-- `plugins.properties`: configures the plugins
 
 First, open `bot.properties` with a text editor, and fill in all fields by following instructions given in the file comments. When it asks you to copy IDs, make sure you have Developer mode enabled in Discord to be able to copy them.
 
 Then, open `hibernate.properties`. This is where you will give the database credentials to allow the bot to connect to it.
-In `hibernate.hikari.dataSource.url`, you can specifying the host, the port and the database name. The syntax is the following: `jdbc:mysql://<hostname>[:<port>] /<database_name>?serverTimezone=ECT` For example, if your host is `localhost`, the port is the default one and you database is named `ultimategdbot`, the url would be `jdbc:mysql://localhost/ultimategdbot?serverTimezone=ECT`.
+In `hibernate.hikari.dataSource.url`, you can specifying the host, the port and the database name. The syntax is the following: `jdbc:mysql://<hostname>[:<port>] /<database_name>?serverTimezone=ECT` For example, if your host is `localhost`, the port is the default one and your database is named `ultimategdbot`, the url would be `jdbc:mysql://localhost/ultimategdbot?serverTimezone=ECT`.
 Your database username and password need to be specified in respectively `hibernate.hikari.dataSource.user` and `hibernate.hikari.dataSource.password` fields.
 
-Finally, open `plugins.properties`. The file is empty by default, which is normal because the bot comes with no plugins by default. Each plugin should provide in their documentation which fields can be added to this file in order to configure them. Since a such documentation is not yet available for the Geometry Dash plugin, just follow the instructions below:
+The Geometry Dash plugin needs some additional configuration in order to work. After downloading the `ultimategdbot-gd-plugin.jar` and moving it in `plugins/` directory, create a new file `gd.properties` and add the following:
 1. Add a field named `gdplugin.username` and input the username of your bot account in Geometry Dash. This is the Geometry Dash account that people will need to send a private message to in order to link their account. 
 2. Add a field named `gdplugin.password` and input the password of your bot account in Geometry Dash
 3. If you are hosting UltimateGDBot for a GDPS, add a field named `gdplugin.host` and input the host URL of your GDPS, **without the protocol (http://) and without a trailing slash.**
+4. Add a field named `gdplugin.icon_channel_id` and paste the ID of a channel of your choice where the bot will upload icon sets for the profile command. 
 
 ## Create the contents of the `about` command
 

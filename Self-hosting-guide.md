@@ -1,89 +1,37 @@
-This document will show you how to host your own instance of UltimateGDBot step by step.
+**IMPORTANT:** This guide has been updated to support UltimateGDBot v7, which should be a LOT easier to setup. It doesn't use a plugin system anymore and it now uses MongoDB instead of MySQL. This new version also doesn't require a JDK installation anymore since the Java binaries are now embedded in the application directly. Self-hosting older versions is no longer supported.
 
-# Prerequisites
+## Prerequisites
 
-## Java Development Kit 11
-UltimateGDBot has been developed in Java 11, which is a very recent version of Java released in September 2018. Since Java 8 is currently still the most used version, it is likely that you need to perform the upgrade. I am not going to make a tutorial on how to install Java 11 on your system as you can find that easily on Google, but in the end you should be getting a similar output when doing `java -version` in a terminal:
-```
-openjdk version "11" 2018-09-25
-OpenJDK Runtime Environment 18.9 (build 11+28)
-OpenJDK 64-Bit Server VM 18.9 (build 11+28, mixed mode)
-```
-If you see version 11, you're good to go.
+* Go to the [Releases page](https://github.com/Alex1304/ultimategdbot/releases) and download the attached zip file corresponding to your OS. Unzip the contents in the directory of your choice.
+* Create a bot account in the [Discord Developer Portal](https://discord.com/developers/applications).
+* Install the latest version of [MongoDB Community Server](https://www.mongodb.com/try/download/community) and make sure the server is running.
+* Download the [emoji pack](https://drive.google.com/file/d/1nhDUgMjdjui_AxtGqZy65t7HLILyscQD) which is an archive containing the emojis that the bot needs to work. Upload them in servers you own. If you don't have enough slots to upload all of them in the same server, no problem, you can split them across more than one server. **Make sure the bot is present in all of these servers.**
 
-## MySQL server
-Also, you will need a MySQL server. You shouldn't need tools like phpmyadmin because the bot will automatically create the necessary tables for you. Just make sure that the server is running and that you can connect to it with a login/password fine. 
+## Basic Configuration
 
-# Prepare the project
+* In the directory where you unzipped the application, you will find a file named `config.json`. Open this file in a text editor.
+* Replace `${token}` with the token of your bot. You can find it in the Discord Developer Portal.
+* Replace `${username}` and `${password}` with the username/password of a Geometry Dash account. This account is the one that will accept confirmation messages in order to allow users to link their Geometry Dash account in Discord. You may use your own account or create a new one, either way make sure the account accepts in-game private messages from everyone.
+* Copy the IDs of the **servers** in which you uploaded the emojis from the emoji pack earlier, and paste them between the `[]` in `emoji_guild_ids`, separated with commas if there is more than one server. For example:
+  ```json
+  "emoji_guild_ids": [357655103768887297, 361255823357509645],
+  ```
+* If you want the bot to generate user icons when using the profile command, create a new empty text channel, ensure the bot has permissions to post images in that channel, then copy the ID of that channel and paste it in `icon_channel_id` (replace `null` with the ID). Example:
+  ```json
+  "icon_channel_id": 551183671202414593,
+  ```
+* If you want the bot to announce new rated levels, new Daily levels/Weekly demons, and updates of the moderator list, you can specify the ID of the channels in which the bot will send these announcements in `rates_channel_ids`, `demons_channel_ids`, `timely_channel_id` and `mods_channel_id`. Note that you can specify more than one channel for the first two ones, if you do so the bot will rotate between these channel on each announcement. If those channels are Announcement Channels, you can set `crosspost` to `true` to automatically publish the announcements to the servers following your channels.
+* If you want the bot to access data from a Geometry Dash Private Server (GDPS), you can change the `host` value to the URL of your GDPS.
 
-Go to the [Releases page](https://github.com/Alex1304/ultimategdbot/releases) of this repository and download the `ultimategdbot.zip` file attached to the latest patch notes. Unzip the contents in the directory of your choice. The archive contains the following:
-- The JAR `ultimategdbot.jar` that contains the compiled code of the bot.
-- A `config/` directory, empty, where we will put the bot configuration files
-- A `config-example/` directory that contains templates for configuration files
-- A `plugins/` directory that is empty by default, but here you can put extensions to add more features to the bot.
+## Run the bot
 
-In fact, `ultimategdbot.jar` does not include any Geometry Dash command. It only contains the implementation of some basic commands such as `help` or `ping`. In order to add Geometry Dash features, you need to download the plugin at the Releases page of the [UltimateGDBot GD Plugin repository](https://github.com/Alex1304/ultimategdbot-gd-plugin/releases). 
-The file to download is `ultimategdbot-gd-plugin.jar` in the latest patch notes. Once you have downloaded the file, copy it and paste it into the `plugins/` directory. 
+To run the bot, simply execute `ultimategdbot` in the `bin/` subdirectory (on Windows it's called `ultimategdbot.bat`). It will open a console window displaying the logs in real time. If you are on Linux or MacOS, you might need to add execute permissions to all files in the `bin/` subdirectory (`chmod u+x bin/*`)
 
-# Configure the bot
+Note that the bot will stop if you close the console window. If you want to run the bot in the background:
+* Open a terminal (`cmd.exe` on Windows, `bash` on Linux, etc)
+* Navigate to the directory of your bot installation: `cd path/to/your/ultimategdbot/installation`
+* Run the command `bin/ultimategdbot --detached` (or `bin/ultimategdbot.bat --detached` on Windows). If successful, it will say that the bot has started in the background and will display the process ID (PID) of the bot. Logs will be written in the `logs/` subdirectory. If you are using some kind of script or automated tool to start your bot, you can add `--batch-mode` in the end of the command so it won't ask you to press a key to exit.
 
-## Upload custom emojis
+## Troubleshooting
 
-If you are using the Geometry Dash plugin, you will need custom emojis that the bot will use in its messages / embeds. 
-Download the emoji set [here](https://drive.google.com/file/d/1nhDUgMjdjui_AxtGqZy65t7HLILyscQD), and upload all emojis to different servers of your choice. **Make sure that the bot is present in the servers you upload the emojis in, otherwise the bot won't be able to use them.**
-
-## Create a new database in your MySQL server
-
-If you don't have a database created already, login to your MySQL server and execute the following statement to create a new database for UltimateGDBot:
-
-```sql
-CREATE DATABASE ultimategdbot;
-```
-
-## Edit the configuration files
-
-Configuration files are located in the `config/` subfolder. By default, this folder is empty, because configuration files aren't be tracked by Git due to them containing sensitive information, such as the bot token or the database credentials. However you can find templates for these configuration files in the `config-example/` subfolder.
-So the first thing you need to do is to copy all contents from `config-example/` to `config/`.
-
-There are 3 important configuration files:
-- `bot.properties`: configures the bot itself (token, emoji guilds, debug log channel IDs, etc)
-- `hibernate.properties`: configures the database
-
-First, open `bot.properties` with a text editor, and fill in all fields by following instructions given in the file comments. When it asks you to copy IDs, make sure you have Developer mode enabled in Discord to be able to copy them.
-
-Then, open `hibernate.properties`. This is where you will give the database credentials to allow the bot to connect to it.
-In `hibernate.hikari.dataSource.url`, you can specifying the host, the port and the database name. The syntax is the following: `jdbc:mysql://<hostname>[:<port>] /<database_name>?serverTimezone=ECT` For example, if your host is `localhost`, the port is the default one and your database is named `ultimategdbot`, the url would be `jdbc:mysql://localhost/ultimategdbot?serverTimezone=ECT`.
-Your database username and password need to be specified in respectively `hibernate.hikari.dataSource.user` and `hibernate.hikari.dataSource.password` fields.
-
-The Geometry Dash plugin needs some additional configuration in order to work. After downloading the `ultimategdbot-gd-plugin.jar` and moving it in `plugins/` directory, create a new file `gd.properties` and add the following:
-1. Add a field named `gdplugin.username` and input the username of your bot account in Geometry Dash. This is the Geometry Dash account that people will need to send a private message to in order to link their account. 
-2. Add a field named `gdplugin.password` and input the password of your bot account in Geometry Dash
-3. If you are hosting UltimateGDBot for a GDPS, add a field named `gdplugin.host` and input the host URL of your GDPS, **without the protocol (http://) and without a trailing slash.**
-4. Add a field named `gdplugin.icon_channel_id` and paste the ID of a channel of your choice where the bot will upload icon sets for the profile command. 
-
-## Create the contents of the `about` command
-
-UltimateGDBot's `about` command displays info on the bot itself, such as its version, its description, the number of servers it's in, etc. You are able to customize the contents of the command by editing file called `about.txt` in `config/`. Please note that the content of the file must not exceed 2000 characters, otherwise the about command will fail due to Discord's character limit. 
-In order to display dynamic content in the command, you can use some variables anywhere in the file. Those variables will be substituted with the corresponding value at runtime:
-- `{{ bot_name }}` The name of the bot, as you named it in the Applications page of the Discord Developer portal
-- `{{ version_info }}` The version numbers for UltimateGDBot and for each of the plugins installed
-- `{{ bot_owner }}` The Discord tag of the application owner
-- `{{ server_count }}` The number of servers the bot is in 
-- `{{ user_count }}` The number of users that the bot knows across all servers
-
-# Run the bot! 
-
-You are now ready to launch the bot! Here is the command line to proceed:
-
-```bash
-java -cp ultimategdbot.jar:config:plugins/* com.github.alex1304.ultimategdbot.core.Main
-```
-**Note: the above command works on Linux and MacOS. If you are on Windows, you need to replace `:` with `;` in the classpath declaration.** The command for Windows would be:
-```bash
-java -cp ultimategdbot.jar;config;plugins/* com.github.alex1304.ultimategdbot.core.Main
-```
-
-On the first boot, the bot will automatically create the necessary tables in the database you specified. 
-The bot will log everything in the standard output as well as in a log file located in a newly created `logs/` folder.
-
-If you need assistance with self-hosting, please DM **Alex1304#9704** on Discord.
+Join the official Discord server at https://discord.gg/VpVdKvg and ask for help in #self-hosting if you need any assitance or run into issues when following this guide.

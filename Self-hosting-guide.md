@@ -20,7 +20,7 @@
   ```json
   "icon_channel_id": 551183671202414593,
   ```
-* If you want the bot to announce new rated levels, new Daily levels/Weekly demons, and updates of the moderator list, you can specify the ID of the channels in which the bot will send these announcements in `rates_channel_ids`, `demons_channel_ids`, `timely_channel_id` and `mods_channel_id`. Note that you can specify more than one channel for the first two ones, if you do so the bot will rotate between these channel on each announcement. If those channels are Announcement Channels, you can set `crosspost` to `true` to automatically publish the announcements to the servers following your channels.
+* If you want the bot to announce new rated levels, new Daily levels/Weekly demons, and updates of the moderator list, you can specify the ID of the channels in which the bot will send these announcements in `rates_channel_ids`, `demons_channel_ids`, `timely_channel_id` and `mods_channel_id`. Note that you can specify more than one channel for the first two ones, if you do so the bot will rotate between these channels on each announcement. If those channels are Announcement Channels, you can set `crosspost` to `true` to automatically publish the announcements to the servers following your channels.
 * If you want the bot to access data from a Geometry Dash Private Server (GDPS), you can change the `host` value to the URL of your GDPS.
 
 ## Run the bot

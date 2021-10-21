@@ -16,12 +16,41 @@
   ```json
   "emoji_guild_ids": [357655103768887297, 361255823357509645],
   ```
-* If you want the bot to generate user icons when using the profile command, create a new empty text channel, ensure the bot has permissions to post images in that channel, then copy the ID of that channel and paste it in `icon_channel_id` (replace `null` with the ID). Example:
-  ```json
-  "icon_channel_id": 551183671202414593,
-  ```
+
+## Advanced configuration
+
 * If you want the bot to announce new rated levels, new Daily levels/Weekly demons, and updates of the moderator list, you can specify the ID of the channels in which the bot will send these announcements in `rates_channel_ids`, `demons_channel_ids`, `timely_channel_id` and `mods_channel_id`. Note that you can specify more than one channel for the first two ones, if you do so the bot will rotate between these channels on each announcement. If those channels are Announcement Channels, you can set `crosspost` to `true` to automatically publish the announcements to the servers following your channels.
 * If you want the bot to access data from a Geometry Dash Private Server (GDPS), you can change the `host` value to the URL of your GDPS.
+* You may notice some slash commands are locked. You are able to unlock access to those commands to specific roles via the `command_permissions` configuration entry (located inside the `ultimategdbot` entry):
+    ```
+    "command_permissions": [
+        {
+            "name": "blacklist",
+            "guild_id": 361255823357509645,
+            "role_id": 361598038281682955
+        },
+        {
+            "name": "bot-admins",
+            "guild_id": 361255823357509645,
+            "role_id": 427201723136737280
+        },
+        {
+            "name": "gd-events",
+            "guild_id": 361255823357509645,
+            "role_id": 427201723136737280
+        },
+        {
+            "name": "leaderboard-mod",
+            "guild_id": 361255823357509645,
+            "role_id": 361598038281682955
+        },
+        {
+            "name": "mod-wave",
+            "guild_id": 361255823357509645,
+            "role_id": 361598038281682955
+        }
+    ],
+    ```
 
 ## Run the bot
 

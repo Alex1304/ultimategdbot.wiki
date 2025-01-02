@@ -1,4 +1,4 @@
-**IMPORTANT:** This guide has been updated to support UltimateGDBot v7, which should be a LOT easier to setup. It doesn't use a plugin system anymore and it now uses MongoDB instead of MySQL. This new version also doesn't require a JDK installation anymore since the Java binaries are now embedded in the application directly. Self-hosting older versions is no longer supported.
+> This guide has been updated to support UltimateGDBot v8
 
 ## Prerequisites
 
@@ -19,42 +19,20 @@
 
 ## Advanced configuration
 
-* If you want the bot to announce new rated levels, new Daily levels/Weekly demons, and updates of the moderator list, you can specify the ID of the channels in which the bot will send these announcements in `rates_channel_ids`, `demons_channel_ids`, `timely_channel_id` and `mods_channel_id`. Note that you can specify more than one channel for the first two ones, if you do so the bot will rotate between these channels on each announcement. If those channels are Announcement Channels, you can set `crosspost` to `true` to automatically publish the announcements to the servers following your channels.
+* If you want the bot to announce new rated levels, new Daily levels/Weekly demons, and updates of the moderator list, you can specify the ID of the channels in which the bot will send these announcements in `rates_channel_ids`, `demons_channel_ids`, `timely_channel_id` and `mods_channel_id`. Note that you can specify more than one channel for the first two ones, if you do so the bot will rotate between these channels on each announcement.
+* If those channels are Announcement Channels, you can set `crosspost` to `true` to automatically publish the announcements to the servers following your channels.
 * If you want the bot to access data from a Geometry Dash Private Server (GDPS), you can change the `host` value to the URL of your GDPS.
-* You may notice some slash commands are locked. You are able to unlock access to those commands to specific roles via the `command_permissions` configuration entry (located inside the `ultimategdbot` entry):
-    ```
-    "command_permissions": [
-        {
-            "name": "blacklist",
-            "guild_id": 361255823357509645,
-            "role_id": 361598038281682955
-        },
-        {
-            "name": "bot-admins",
-            "guild_id": 361255823357509645,
-            "role_id": 427201723136737280
-        },
-        {
-            "name": "gd-events",
-            "guild_id": 361255823357509645,
-            "role_id": 427201723136737280
-        },
-        {
-            "name": "leaderboard-mod",
-            "guild_id": 361255823357509645,
-            "role_id": 361598038281682955
-        },
-        {
-            "name": "mod-wave",
-            "guild_id": 361255823357509645,
-            "role_id": 361598038281682955
-        }
-    ],
-    ```
+* In order to access private commands only available to the bot owner, add `private_commands_guild_id` in the `interaction` block and specify the server ID where admin commands will be deployed.
 
 ## Run the bot
 
-To run the bot, simply execute `ultimategdbot` in the `bin/` subdirectory (on Windows it's called `ultimategdbot.bat`). It will open a console window displaying the logs in real time. If you are on Linux or MacOS, you might need to add execute permissions to all files in the `bin/` subdirectory (`chmod u+x bin/*`)
+To run the bot, simply execute `ultimategdbot` in the `bin/` subdirectory (on Windows it's called `ultimategdbot.bat`). It will open a console window displaying the logs in real time.
+
+If you are on Linux or MacOS, you will need to add execute permissions to the binary files:
+
+```sh
+chmod u+x bin/* lib/jspawnhelper
+```
 
 Note that the bot will stop if you close the console window. If you want to run the bot in the background:
 * Open a terminal (`cmd.exe` on Windows, `bash` on Linux, etc)

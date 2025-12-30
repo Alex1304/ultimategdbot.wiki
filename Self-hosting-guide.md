@@ -5,17 +5,13 @@
 * Go to the [Releases page](https://github.com/Alex1304/ultimategdbot/releases) and download the attached zip file corresponding to your OS. Unzip the contents in the directory of your choice.
 * Create a bot account in the [Discord Developer Portal](https://discord.com/developers/applications).
 * Install the latest version of [MongoDB Community Server](https://www.mongodb.com/try/download/community) and make sure the server is running.
-* Download the [emoji pack](https://drive.google.com/file/d/1nhDUgMjdjui_AxtGqZy65t7HLILyscQD) which is an archive containing the emojis that the bot needs to work. Upload them in servers you own. If you don't have enough slots to upload all of them in the same server, no problem, you can split them across more than one server. **Make sure the bot is present in all of these servers.**
+* Download the [emoji pack](https://drive.google.com/file/d/1nhDUgMjdjui_AxtGqZy65t7HLILyscQD) which is an archive containing the emojis that the bot needs to work. Upload them in the Emojis tab of your application in the [Discord developer portal](https://discord.com/developers/applications).
 
 ## Basic Configuration
 
 * In the directory where you unzipped the application, you will find a file named `config.json`. Open this file in a text editor.
 * Replace `${token}` with the token of your bot. You can find it in the Discord Developer Portal.
 * Replace `${username}` and `${password}` with the username/password of a Geometry Dash account. This account is the one that will accept confirmation messages in order to allow users to link their Geometry Dash account in Discord. You may use your own account or create a new one, either way make sure the account accepts in-game private messages from everyone.
-* Copy the IDs of the **servers** in which you uploaded the emojis from the emoji pack earlier, and paste them between the `[]` in `emoji_guild_ids`, separated with commas if there is more than one server. For example:
-  ```json
-  "emoji_guild_ids": [357655103768887297, 361255823357509645],
-  ```
 
 ## Advanced configuration
 
